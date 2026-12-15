@@ -102,7 +102,7 @@ canvas {
 
 /* ---------- Overlay & menu ---------- */
 .overlay { position: absolute; inset: 0 0 40px 0; }
-.overlay[hidden] { display: none; }
+.overlay[hidden], .overlay.dim[hidden] { display: none; }
 .overlay.dim {
   background: rgba(60, 50, 45, 0.45);
   display: grid;
