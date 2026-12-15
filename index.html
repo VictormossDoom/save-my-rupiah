@@ -12,6 +12,22 @@
 </head>
 <body>
   <main class="stage">
+    <aside class="side side-left" aria-label="Cara main">
+      <div class="side-decor decor-rp" aria-hidden="true">Rp</div>
+      <svg class="side-chart chart-up" viewBox="0 0 220 90" aria-hidden="true"><polyline points="0,80 40,62 75,70 115,38 150,46 190,14 220,22" /></svg>
+      <div class="side-card">
+        <h2>CARA MAIN</h2>
+        <ul>
+          <li><strong>Spasi / klik / ketuk</strong> buat terbang naik</li>
+          <li><span class="dot dot-green"></span>Naik = rupiah <strong>menguat</strong>, garis hijau</li>
+          <li><span class="dot dot-red"></span>Turun = dolar menguat, garis merah</li>
+          <li>Lewati kolom dolar: <strong class="plus">+Rp5.000</strong> saldo</li>
+          <li>Tren melemah 1 detik: <strong class="minus">-Rp1.000</strong> saldo</li>
+        </ul>
+      </div>
+      <div class="side-pipe" aria-hidden="true"><span>$</span><span>$</span><span>$</span></div>
+    </aside>
+
     <section class="game" id="game" aria-label="Game Save my Rupiah">
       <canvas id="canvas" width="420" height="640"></canvas>
 
@@ -75,6 +91,27 @@
 
       <p class="footer" id="footer">Ketuk / Spasi buat naik — lepas biar kursnya turun sendiri.</p>
     </section>
+
+    <aside class="side side-right" aria-label="Pangkat dan kurs awal">
+      <div class="side-decor decor-usd" aria-hidden="true">$</div>
+      <svg class="side-chart chart-down" viewBox="0 0 220 90" aria-hidden="true"><polyline points="0,12 40,30 75,22 115,52 150,44 190,76 220,68" /></svg>
+      <div class="side-card">
+        <h2>PANGKAT BI</h2>
+        <ul class="ranks">
+          <li><span>Magang BI</span><strong>0+</strong></li>
+          <li><span>Staf BI</span><strong>5+</strong></li>
+          <li><span>Analis BI</span><strong>10+</strong></li>
+          <li><span>Direktur BI</span><strong>20+</strong></li>
+          <li><span>Gubernur BI</span><strong>35+</strong></li>
+        </ul>
+      </div>
+      <div class="side-card kurs-card">
+        <span>Kurs awal permainan</span>
+        <strong>1 USD = Rp18.390,60</strong>
+        <small>Kurs fiktif buat main, bukan data real-time.</small>
+      </div>
+      <div class="side-pipe" aria-hidden="true"><span>$</span><span>$</span><span>$</span></div>
+    </aside>
   </main>
   <script src="game.js"></script>
 </body>
