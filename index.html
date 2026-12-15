@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Save my Rupiah</title>
+  <meta name="description" content="Game Flappy Bird versi chart kurs USD/IDR: terbangkan garis kursnya, kuatkan rupiah, jangan sampai jebol!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <section class="game" id="game" aria-label="Game Save my Rupiah">
+      <canvas id="canvas" width="420" height="640"></canvas>
+
+      <!-- HUD -->
+      <div class="hud" id="hud" hidden>
+        <button class="icon-btn hud-left" id="pauseBtn" type="button" aria-label="Jeda">❚❚</button>
+        <button class="icon-btn hud-right" id="muteBtn" type="button" aria-label="Matikan suara">🔊</button>
+        <div class="score" id="score">0</div>
+        <div class="pill kurs-pill" id="kursPill">1 USD = Rp18.390,60</div>
+        <div class="pill trend-pill" id="trendPill">▲ Rupiah menguat · -Rp0 dari awal</div>
+        <div class="pill saldo-pill" id="saldoPill">Saldo penyelamatan: Rp0</div>
+      </div>
+
+      <!-- Menu awal -->
+      <div class="overlay menu" id="menu">
+        <div class="pipe pipe-tl" aria-hidden="true"><span>$</span></div>
+        <div class="pipe pipe-tr" aria-hidden="true"><span>$</span></div>
+        <div class="pipe pipe-bl" aria-hidden="true"><span>$</span></div>
+        <div class="pipe pipe-br" aria-hidden="true"><span>$</span></div>
+
+        <h1 class="title">SAVE MY<br />RUPIAH</h1>
+
+        <div class="mascots" aria-hidden="true">
+          <div class="mascot mascot-up"><span class="mascot-line"></span><span class="mascot-label rp">Rp</span></div>
+          <p class="tagline">KUATKAN<br />RUPIAH<br />SEKARANG!</p>
+          <div class="mascot mascot-down"><span class="mascot-line"></span><span class="mascot-label usd">$</span></div>
+        </div>
+
+        <button class="play" id="playBtn" type="button" aria-label="Mulai main">PLAY</button>
+
+        <p class="menu-meta" id="menuMeta">Skor terbaik: 0 · 1 USD = Rp18.390,60</p>
+        <div class="ground" aria-hidden="true"></div>
+      </div>
+
+      <!-- Jeda -->
+      <div class="overlay dim" id="pauseOverlay" hidden>
+        <div class="card">
+          <h2>Jeda dulu</h2>
+          <p id="pauseKurs">Kurs tertahan di Rp18.390,60</p>
+          <button class="btn primary" id="resumeBtn" type="button">Lanjut Main</button>
+          <button class="btn secondary" id="pauseMenuBtn" type="button">⌂ Kembali ke Menu</button>
+        </div>
+      </div>
+
+      <!-- Kalah -->
+      <div class="overlay dim" id="gameOverOverlay" hidden>
+        <div class="card">
+          <h2 class="danger">Rupiah jebol!</h2>
+          <p id="gameOverReason">Jatuh sampai dasar — dolar tembus Rp18.500 dan garisnya jebol.</p>
+          <div class="stats">
+            <div class="stat"><span>SKOR</span><strong id="finalScore">0</strong></div>
+            <div class="stat"><span>TERBAIK</span><strong class="gold" id="bestScore">0</strong></div>
+          </div>
+          <p id="finalKurs">Kurs terakhir: 1 USD = Rp18.479</p>
+          <p id="finalSaldo">Saldo penyelamatan: Rp0</p>
+          <p id="finalRank">Pangkat kamu: Magang BI</p>
+          <button class="btn primary" id="retryBtn" type="button">↻ Main Lagi</button>
+          <button class="btn secondary" id="gameOverMenuBtn" type="button">⌂ Kembali ke Menu</button>
+        </div>
+      </div>
+
+      <p class="footer" id="footer">Ketuk / Spasi buat naik — lepas biar kursnya turun sendiri.</p>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
